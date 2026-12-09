@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Messages | Evermeet</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="app">
+<aside class="sidebar">
+    <div class="logo">evermeet<span>.</span></div>
+    <p class="nav-label">MENU</p>
+    <nav class="nav-links">
+        <a class="nav-link" href="discover.html">⌕ Discover</a>
+        <a class="nav-link" href="matches.html">♡ Matches</a>
+        <a class="nav-link active" href="messages.html">✉ Messages</a>
+        <a class="nav-link" href="events.html">✧ Events</a>
+        <a class="nav-link" href="profile.html">◉ Profile</a>
+        <a class="nav-link" href="settings.html">⚙ Settings</a>
+    </nav>
+    <div class="sidebar-bottom">
+        <strong>A little reminder</strong>
+        <p>Meaningful connections begin with being yourself.</p>
+    </div>
+</aside>
+
+<main class="main">
+<header class="topbar">
+    <div class="topbar-title">Messages</div>
+    <div class="mini-profile">
+        <div class="avatar">L</div>
+        <span>Lia</span>
+    </div>
+</header>
+
+<div class="content">
+<section class="page active">
+
+    <div class="eyebrow">SAY HELLO</div>
+    <h1>Messages that bring you closer.</h1>
+    <p class="muted" style="margin:12px 0 25px;">
+        Keep the conversation going and share your stories.
+    </p>
+
+    <div class="chat-layout card">
+
+        <div class="chat-list">
+            <h3 style="font-size:21px;margin-bottom:15px;">Conversations</h3>
+
+            <button class="chat-contact selected" onclick="selectChat('Liam',this)">
+                <div class="avatar">L</div>
+                <div>
+                    <strong>Liam</strong>
+                    <small>Let's plan another trail someday.</small>
+                </div>
+            </button>
+
+            <button class="chat-contact" onclick="selectChat('Sophie',this)">
+                <div class="avatar">S</div>
+                <div>
+                    <strong>Sophie</strong>
+                    <small>That sounds lovely!</small>
+                </div>
+            </button>
+        </div>
+
+        <div class="chat-window">
+            <div class="chat-header">
+                <div class="avatar" id="chatAvatar">L</div>
+                <div>
+                    <strong id="chatName">Liam</strong>
+                    <p class="muted" style="font-size:11px;">Your conversation</p>
+                </div>
+            </div>
+
+            <div class="chat-messages" id="chatMessages">
+                <div class="message">Hey! Loved your photo from the hike.</div>
+                <div class="message mine">Thanks! It was an amazing view.</div>
+                <div class="message">Let's plan another trail someday.</div>
+            </div>
+
+            <form class="chat-input" onsubmit="sendMessage(event)">
+                <input type="text" id="messageInput"
+                    placeholder="Type a message..." required>
+                <button class="btn" type="submit">Send</button>
+            </form>
+        </div>
+
+    </div>
+</section>
+</div>
+</main>
+</div>
+
+<script>
+const conversations = {
+    Liam: [
+        ["Hey! Loved your photo from the hike.", false],
+        ["Thanks! It was an amazing view.", true],
+        ["Let's plan another trail someday.", false]
+    ],
+    Sophie: [
+        ["Hey! I loved your travel photos.", false],
+        ["Thank you! I enjoy exploring new places.", true],
+        ["That sounds lovely!", false]
+    ]
+};
+
+let currentChat = "Liam";
+
+function selectChat(name, button) {
+    currentChat = name;
+
+    document.querySelectorAll(".chat-contact").forEach(item => {
+        item.classList.remove("selected");
+    });
+
+    button.classList.add("selected");
+    document.getElementById("chatName").textContent = name;
+    document.getElementById("chatAvatar").textContent = name[0];
+
+    renderMessages();
+}
+
+function renderMessages() {
+    const area = document.getElementById("chatMessages");
+    area.innerHTML = "";
+
+    conversations[currentChat].forEach(([text, mine]) => {
+        const message = document.createElement("div");
+        message.className = mine ? "message mine" : "message";
+        message.textContent = text;
+        area.appendChild(message);
+    });
+}
+
+function sendMessage(event) {
+    event.preventDefault();
+
+    const input = document.getElementById("messageInput");
+    const text = input.value.trim();
+
+    if (!text) return;
+
+    conversations[currentChat].push([text, true]);
+    input.value = "";
+    renderMessages();
+}
+</script>
+</body>
+</html>

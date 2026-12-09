@@ -1,0 +1,172 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Evermeet | Profile</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="app">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+        <div class="logo">evermeet<span>.</span></div>
+
+        <p class="nav-label">MENU</p>
+
+        <nav class="nav-links">
+            <a href="discover.html" class="nav-link">
+                <span class="nav-icon">⌕</span> Discover
+            </a>
+
+            <a href="matches.html" class="nav-link">
+                <span class="nav-icon">♡</span> Matches
+            </a>
+
+            <a href="messages.html" class="nav-link">
+                <span class="nav-icon">✉</span> Messages
+            </a>
+
+            <a href="events.html" class="nav-link">
+                <span class="nav-icon">✧</span> Events
+            </a>
+
+            <a href="profile.html" class="nav-link active">
+                <span class="nav-icon">◉</span> Profile
+            </a>
+
+            <a href="settings.html" class="nav-link">
+                <span class="nav-icon">⚙</span> Settings
+            </a>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <strong style="font-family:'Playfair Display';">A little reminder</strong>
+            <p>Meaningful connections begin with being yourself.</p>
+        </div>
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main class="main">
+
+        <header class="topbar">
+            <div class="topbar-title">Profile</div>
+
+            <div class="topbar-right">
+                <button class="icon-button" onclick="showToast('You are all caught up!')">♧</button>
+
+                <div class="mini-profile">
+                    <div class="avatar">L</div>
+                    <span>Lia</span>
+                </div>
+            </div>
+        </header>
+
+        <div class="content">
+
+            <!-- PROFILE PAGE -->
+            <section class="page active" id="profile">
+
+                <div class="eyebrow">GET TO KNOW ME</div>
+
+                <h1>Your profile.</h1>
+
+                <p class="muted" style="margin:12px 0 25px;">
+                    Share your interests and the things that make you unique.
+                </p>
+
+                <div class="profile-layout">
+
+                    <!-- PROFILE SUMMARY -->
+                    <div class="profile-summary card">
+
+                        <div class="large-avatar">👨🏻</div>
+
+                        <h2>Liam, 23</h2>
+
+                        <p class="muted">Marketing Manager</p>
+
+                        <span class="tag">Creative & curious</span>
+
+                        <div style="margin-top:22px;">
+                            <button class="btn btn-light" onclick="editProfile()">
+                                Edit profile
+                            </button>
+                        </div>
+
+                    </div>
+
+                    <!-- PROFILE DETAILS -->
+                    <div class="profile-details card">
+
+                        <div class="detail-block">
+                            <h3>About Me</h3>
+
+                            <p class="muted" id="aboutText">
+                                Creative thinker who enjoys learning new things,
+                                exploring new places, and having thoughtful conversations.
+                            </p>
+                        </div>
+
+                        <div class="detail-block">
+                            <h3>Interests</h3>
+
+                            <div class="tags">
+                                <span class="tag">Coffee</span>
+                                <span class="tag">Travel</span>
+                                <span class="tag">Yoga</span>
+                                <span class="tag">Photography</span>
+                            </div>
+                        </div>
+
+                        <div class="detail-block">
+                            <h3>What I Value</h3>
+
+                            <p class="muted">
+                                Kindness, honesty, respect, creativity, and meaningful conversations.
+                            </p>
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+        </div>
+    </main>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+    function showToast(message) {
+        const toast = document.getElementById("toast");
+
+        toast.textContent = message;
+        toast.classList.add("show");
+
+        setTimeout(() => {
+            toast.classList.remove("show");
+        }, 2600);
+    }
+
+    function editProfile() {
+        const newAbout = prompt("Write something about yourself:");
+
+        if (newAbout && newAbout.trim() !== "") {
+            document.getElementById("aboutText").textContent = newAbout;
+            showToast("Profile updated successfully!");
+        }
+    }
+</script>
+
+</body>
+</html>

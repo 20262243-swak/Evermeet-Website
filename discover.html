@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Discover | Evermeet</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="app">
+<aside class="sidebar">
+    <div class="logo">evermeet<span>.</span></div>
+    <p class="nav-label">MENU</p>
+    <nav class="nav-links">
+        <a class="nav-link active" href="discover.html">⌕ Discover</a>
+        <a class="nav-link" href="matches.html">♡ Matches</a>
+        <a class="nav-link" href="messages.html">✉ Messages</a>
+        <a class="nav-link" href="events.html">✧ Events</a>
+        <a class="nav-link" href="profile.html">◉ Profile</a>
+        <a class="nav-link" href="settings.html">⚙ Settings</a>
+    </nav>
+    <div class="sidebar-bottom">
+        <strong>A little reminder</strong>
+        <p>Meaningful connections begin with being yourself.</p>
+    </div>
+</aside>
+
+<main class="main">
+<header class="topbar">
+    <div class="topbar-title">Discover</div>
+    <div class="mini-profile">
+        <div class="avatar">L</div>
+        <span>Lia</span>
+    </div>
+</header>
+
+<div class="content">
+<section class="page active">
+
+    <div class="hero">
+        <div class="hero-text">
+            <div class="eyebrow">WELCOME TO EVERMEET</div>
+            <h1>Meet people who get you.</h1>
+            <p>Discover meaningful connections built on shared interests, genuine conversations, and real values.</p>
+            <button class="btn" onclick="document.getElementById('people').scrollIntoView({behavior:'smooth'})">
+                Explore people →
+            </button>
+        </div>
+        <div class="hero-decoration">♡</div>
+    </div>
+
+    <div class="section-heading" id="people">
+        <div>
+            <h2>Find your kind of people</h2>
+            <p class="muted">Browse profiles and shared interests.</p>
+        </div>
+    </div>
+
+    <div class="filter-bar">
+        <input type="search" id="search" placeholder="Search by name..." oninput="filterPeople()">
+
+        <select id="interest" onchange="filterPeople()">
+            <option value="all">All interests</option>
+            <option value="coffee">Coffee</option>
+            <option value="travel">Travel</option>
+            <option value="music">Music</option>
+            <option value="photography">Photography</option>
+            <option value="hiking">Hiking</option>
+            <option value="reading">Reading</option>
+        </select>
+    </div>
+
+    <div class="profile-grid" id="peopleGrid">
+
+        <article class="person-card card" data-name="Lia" data-interests="coffee travel yoga">
+            <div class="person-image">👩🏼</div>
+            <div class="person-info">
+                <h3>Lia, 21</h3>
+                <p>Product Designer · 8 km away</p>
+                <div class="tags">
+                    <span class="tag">Coffee</span>
+                    <span class="tag">Travel</span>
+                    <span class="tag">Yoga</span>
+                </div>
+                <div class="person-actions">
+                    <button class="btn btn-light" onclick="alert('Profile details coming soon!')">View profile</button>
+                    <button class="btn" onclick="likePerson('Lia')">♡ Like</button>
+                </div>
+            </div>
+        </article>
+
+        <article class="person-card card" data-name="Liam" data-interests="reading pilates food">
+            <div class="person-image pink">👨🏻</div>
+            <div class="person-info">
+                <h3>Liam, 23</h3>
+                <p>HR Consultant · 5 km away</p>
+                <div class="tags">
+                    <span class="tag">Reading</span>
+                    <span class="tag">Pilates</span>
+                    <span class="tag">Food</span>
+                </div>
+                <div class="person-actions">
+                    <button class="btn btn-light" onclick="alert('Profile details coming soon!')">View profile</button>
+                    <button class="btn" onclick="likePerson('Liam')">♡ Like</button>
+                </div>
+            </div>
+        </article>
+
+        <article class="person-card card" data-name="Sophie" data-interests="hiking photography music">
+            <div class="person-image blue">👩🏼</div>
+            <div class="person-info">
+                <h3>Sophie, 22</h3>
+                <p>Marketing Manager · 12 km away</p>
+                <div class="tags">
+                    <span class="tag">Hiking</span>
+                    <span class="tag">Photography</span>
+                    <span class="tag">Music</span>
+                </div>
+                <div class="person-actions">
+                    <button class="btn btn-light" onclick="alert('Profile details coming soon!')">View profile</button>
+                    <button class="btn" onclick="likePerson('Sophie')">♡ Like</button>
+                </div>
+            </div>
+        </article>
+
+    </div>
+</section>
+</div>
+</main>
+</div>
+
+<script>
+function filterPeople() {
+    const search = document.getElementById("search").value.toLowerCase();
+    const interest = document.getElementById("interest").value;
+
+    document.querySelectorAll(".person-card").forEach(card => {
+        const name = card.dataset.name.toLowerCase();
+        const interests = card.dataset.interests;
+
+        card.style.display =
+            name.includes(search) &&
+            (interest === "all" || interests.includes(interest))
+            ? "" : "none";
+    });
+}
+
+function likePerson(name) {
+    alert("You liked " + name + "'s profile!");
+}
+</script>
+</body>
+</html>

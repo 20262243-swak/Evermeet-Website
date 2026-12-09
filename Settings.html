@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Settings | Evermeet</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="app">
+<aside class="sidebar">
+    <div class="logo">evermeet<span>.</span></div>
+    <p class="nav-label">MENU</p>
+    <nav class="nav-links">
+        <a class="nav-link" href="discover.html">⌕ Discover</a>
+        <a class="nav-link" href="matches.html">♡ Matches</a>
+        <a class="nav-link" href="messages.html">✉ Messages</a>
+        <a class="nav-link" href="events.html">✧ Events</a>
+        <a class="nav-link" href="profile.html">◉ Profile</a>
+        <a class="nav-link active" href="settings.html">⚙ Settings</a>
+    </nav>
+    <div class="sidebar-bottom">
+        <strong>A little reminder</strong>
+        <p>Meaningful connections begin with being yourself.</p>
+    </div>
+</aside>
+
+<main class="main">
+<header class="topbar">
+    <div class="topbar-title">Settings</div>
+    <div class="mini-profile">
+        <div class="avatar">L</div>
+        <span>Lia</span>
+    </div>
+</header>
+
+<div class="content">
+<section class="page active">
+
+    <div class="eyebrow">PREFERENCES</div>
+    <h1>Settings.</h1>
+    <p class="muted" style="margin:12px 0 25px;">
+        Manage your preferences and account options.
+    </p>
+
+    <div class="settings-card card">
+        <h3>Notifications</h3>
+
+        <label class="setting-row">
+            <span>New message notifications</span>
+            <input type="checkbox" checked>
+        </label>
+
+        <label class="setting-row">
+            <span>Event updates</span>
+            <input type="checkbox" checked>
+        </label>
+
+        <label class="setting-row">
+            <span>Profile activity</span>
+            <input type="checkbox">
+        </label>
+    </div>
+
+    <div class="settings-card card">
+        <h3>Account</h3>
+
+        <div class="setting-row">
+            <span>Account information</span>
+            <button class="btn btn-light" onclick="manageAccount()">Manage</button>
+        </div>
+
+        <div class="setting-row">
+            <span>Privacy preferences</span>
+            <button class="btn btn-light" onclick="managePrivacy()">Manage</button>
+        </div>
+
+        <div class="setting-row">
+            <span>Sign out</span>
+            <button class="btn btn-light" onclick="signOut()">Sign out</button>
+        </div>
+    </div>
+
+</section>
+</div>
+</main>
+</div>
+
+<script>
+function manageAccount() {
+    alert("Account information settings are available in this demo.");
+}
+
+function managePrivacy() {
+    alert("Privacy preferences are available in this demo.");
+}
+
+function signOut() {
+    if (confirm("Are you sure you want to sign out?")) {
+        window.location.href = "discover.html";
+    }
+}
+</script>
+</body>
+</html>

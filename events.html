@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Events | Evermeet</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="app">
+<aside class="sidebar">
+    <div class="logo">evermeet<span>.</span></div>
+    <p class="nav-label">MENU</p>
+    <nav class="nav-links">
+        <a class="nav-link" href="discover.html">⌕ Discover</a>
+        <a class="nav-link" href="matches.html">♡ Matches</a>
+        <a class="nav-link" href="messages.html">✉ Messages</a>
+        <a class="nav-link active" href="events.html">✧ Events</a>
+        <a class="nav-link" href="profile.html">◉ Profile</a>
+        <a class="nav-link" href="settings.html">⚙ Settings</a>
+    </nav>
+    <div class="sidebar-bottom">
+        <strong>A little reminder</strong>
+        <p>Meaningful connections begin with being yourself.</p>
+    </div>
+</aside>
+
+<main class="main">
+<header class="topbar">
+    <div class="topbar-title">Events</div>
+    <div class="mini-profile">
+        <div class="avatar">L</div>
+        <span>Lia</span>
+    </div>
+</header>
+
+<div class="content">
+<section class="page active">
+
+    <div class="eyebrow">SHARED EXPERIENCES</div>
+    <h1>Events to connect.</h1>
+    <p class="muted" style="margin-top:12px;">
+        Discover activities and gatherings with shared interests.
+    </p>
+
+    <div class="section-heading">
+        <div>
+            <h2>Upcoming events</h2>
+            <p class="muted">Explore something new and meet people along the way.</p>
+        </div>
+    </div>
+
+    <div class="event-grid">
+
+        <article class="event-card card">
+            <div class="event-date">SAT, JUN 15</div>
+            <h3>Coffee & Conversations</h3>
+            <p>A casual coffee gathering for friendly chats and new connections.</p>
+            <button class="btn" onclick="joinEvent(this,'Coffee & Conversations')">Join Event</button>
+        </article>
+
+        <article class="event-card card">
+            <div class="event-date">SUN, JUN 23</div>
+            <h3>Nature Walk & Talk</h3>
+            <p>A scenic group walk to unwind, connect, and enjoy the outdoors.</p>
+            <button class="btn" onclick="joinEvent(this,'Nature Walk & Talk')">Join Event</button>
+        </article>
+
+        <article class="event-card card">
+            <div class="event-date">FRI, JUN 28</div>
+            <h3>Sunset Social</h3>
+            <p>A relaxed group gathering with good conversations and friendly vibes.</p>
+            <button class="btn" onclick="joinEvent(this,'Sunset Social')">Join Event</button>
+        </article>
+
+    </div>
+</section>
+</div>
+</main>
+</div>
+
+<script>
+function joinEvent(button, name) {
+    button.textContent = "Joined ✓";
+    button.disabled = true;
+    button.style.opacity = "0.7";
+    alert("You joined " + name + "!");
+}
+</script>
+</body>
+</html>
